@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Clock App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: radial-gradient(circle at top, #1a1a1a, #0d0d0d);
+  color: white;
+  text-align: center;
+}
+
+h1 {
+  margin-top: 40px;
+}
+
+.clock {
+  font-size: 60px;
+  margin-top: 80px;
+  letter-spacing: 2px;
+}
+
+button {
+  margin-top: 40px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🕒 Uhr</h1>
+
+<div class="clock" id="clock">00:00:00</div>
+
+<a href="index.html">
+  <button>⬅ Zurück</button>
+</a>
+
+<script>
+function updateClock(){
+  const now = new Date();
+
+  let h = now.getHours();
+  let m = now.getMinutes();
+  let s = now.getSeconds();
+
+  if(h < 10) h = "0" + h;
+  if(m < 10) m = "0" + m;
+  if(s < 10) s = "0" + s;
+
+  document.getElementById("clock").innerText = h + ":" + m + ":" + s;
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+
+</body>
+</html>

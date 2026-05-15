@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Notizen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #111;
+  color: white;
+  text-align: center;
+}
+
+textarea {
+  width: 90%;
+  height: 300px;
+  margin-top: 20px;
+  border-radius: 10px;
+  border: none;
+  padding: 10px;
+  font-size: 16px;
+  outline: none;
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#status {
+  margin-top: 10px;
+  opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📝 Notizen</h1>
+
+<a href="index.html"><button>⬅ Zurück</button></a>
+
+<br>
+
+<textarea id="note" placeholder="Schreib deine Notizen hier..."></textarea>
+
+<br>
+
+<button onclick="save()">Speichern</button>
+<button onclick="clearNote()">Löschen</button>
+
+<div id="status"></div>
+
+<script>
+const note = document.getElementById("note");
+
+// Laden
+note.value = localStorage.getItem("note") || "";
+
+// Speichern
+function save(){
+  localStorage.setItem("note", note.value);
+  document.getElementById("status").innerText = "Gespeichert ✔";
+}
+
+// Löschen
+function clearNote(){
+  note.value = "";
+  localStorage.removeItem("note");
+  document.getElementById("status").innerText = "Gelöscht";
+}
+</script>
+
+</body>
+</html>

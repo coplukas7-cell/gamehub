@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Dodge Game</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+  margin:0;
+  overflow:hidden;
+  text-align:center;
+}
+
+#controls {
+  position: fixed;
+  bottom: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 30px;
+}
+
+.controlBtn {
+  width: 120px;
+  height: 80px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+  user-select:none;
+}
+
+canvas {
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Dodge Game</h2>
+<a href="index.html"><button>⬅ Zurück</button></a>
+
+<canvas id="game" width="400" height="600"></canvas>
+
+<div id="controls">
+  <div class="controlBtn" id="left">⬅</div>
+  <div class="controlBtn" id="right">➡</div>
+</div>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let x, enemyY, score, gameOver;
+let left = false;
+let right = false;
+
+function reset(){
+  x = 180;
+  enemyY = 0;
+  score = 0;
+  gameOver = false;
+}
+
+reset();
+
+/* TOUCH */
+document.getElementById("left").addEventListener("touchstart", () => left = true);
+document.getElementById("left").addEventListener("touchend", () => left = false);
+
+document.getElementById("right").addEventListener("touchstart", () => right = true);
+document.getElementById("right").addEventListener("touchend", () => right = false);
+
+/* PC fallback */
+document.addEventListener("keydown", e => {
+  if(e.key === "ArrowLeft") left = true;
+  if(e.key === "ArrowRight") right = true;
+});
+document.addEventListener("keyup", e => {
+  if(e.key === "ArrowLeft") left = false;
+  if(e.key === "ArrowRight") right = false;
+});
+
+function loop(){
+  ctx.clearRect(0,0,400,600);
+
+  if(!gameOver){
+
+    if(left) x -= 5;
+    if(right) x += 5;
+
+    if(x < 0) x = 0;
+    if(x > 360) x = 360;
+
+    enemyY += 3;
+
+    // Kollision einfach
+    if(enemyY > 520 && enemyY < 600 && x < 220 && x > 140){
+      gameOver = true;
+    }
+
+    if(enemyY > 600){
+      enemyY = -20;
+      score++;
+    }
+  }
+
+  ctx.fillStyle="lime";
+  ctx.fillRect(x,550,40,40);
+
+  ctx.fillStyle="red";
+  ctx.fillRect(180,enemyY,40,40);
+
+  ctx.fillStyle="white";
+  ctx.fillText("Score: "+score,10,20);
+
+  if(gameOver){
+    ctx.fillText("Game Over",140,300);
+  }
+
+  requestAnimationFrame(loop);
+}
+
+loop();
+</script>
+
+</body>
+</html>

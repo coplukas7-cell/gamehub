@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Game Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background: radial-gradient(circle at top,#1a1a1a,#0d0d0d);
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* Titel */
+h1{
+  margin-top:30px;
+  font-size:42px;
+}
+
+/* Profil */
+#profile{
+  margin-top:10px;
+  opacity:0.8;
+  font-size:15px;
+}
+
+/* Grid */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:20px;
+  padding:25px;
+  max-width:900px;
+  margin:auto;
+}
+
+/* App Kachel */
+.app{
+  height:140px;
+  background:rgba(255,255,255,0.08);
+  border-radius:22px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+  transition:0.2s;
+  user-select:none;
+  box-shadow:0 10px 25px rgba(0,0,0,0.4);
+  backdrop-filter:blur(10px);
+}
+
+.app:hover{
+  transform:scale(1.05);
+  background:rgba(255,255,255,0.15);
+}
+
+.app:active{
+  transform:scale(0.95);
+}
+
+.icon{
+  font-size:42px;
+}
+
+.name{
+  margin-top:10px;
+  font-size:15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 Game Hub</h1>
+
+<div id="profile"></div>
+
+<div class="grid">
+
+  <!-- Games -->
+  <div class="app" onclick="openGame('dodge.html')">
+    <div class="icon">🟩</div>
+    <div class="name">Dodge Game</div>
+  </div>
+
+  <div class="app" onclick="openGame('click.html')">
+    <div class="icon">👆</div>
+    <div class="name">Click Game</div>
+  </div>
+
+  <!-- Tools -->
+  <div class="app" onclick="openGame('clock.html')">
+    <div class="icon">🕒</div>
+    <div class="name">Uhr</div>
+  </div>
+
+  <div class="app" onclick="openGame('notes.html')">
+    <div class="icon">📝</div>
+    <div class="name">Notizen</div>
+  </div>
+
+  <div class="app" onclick="openGame('music.html')">
+    <div class="icon">🎵</div>
+    <div class="name">Musik</div>
+  </div>
+
+  <div class="app" onclick="openGame('calculator.html')">
+    <div class="icon">🧮</div>
+    <div class="name">Rechner</div>
+  </div>
+
+  <div class="app" onclick="openGame('weather.html')">
+    <div class="icon">🌤️</div>
+    <div class="name">Wetter</div>
+  </div>
+
+  <div class="app" onclick="openGame('calendar.html')">
+    <div class="icon">📅</div>
+    <div class="name">Kalender</div>
+  </div>
+
+</div>
+
+<script>
+function openGame(url){
+  document.body.style.opacity = "0.5";
+
+  setTimeout(() => {
+    window.location.href = url;
+  }, 200);
+}
+
+const player =
+localStorage.getItem("player") || "Gast";
+
+document.getElementById("profile").innerText =
+"Angemeldet als: " + player;
+</script>
+
+</body>
+</html>

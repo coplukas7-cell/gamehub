@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Click Game</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: radial-gradient(circle at top, #1a1a1a, #0d0d0d);
+  color: white;
+  text-align: center;
+}
+
+h1 {
+  margin-top: 20px;
+}
+
+#player {
+  opacity: 0.8;
+}
+
+#score {
+  font-size: 40px;
+  margin: 20px 0;
+}
+
+/* Button (Klickfläche) */
+#box {
+  width: 180px;
+  height: 180px;
+  margin: 40px auto;
+  background: linear-gradient(135deg, #ff1744, #ff5252);
+  border-radius: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+  transition: 0.1s;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* Klick Animation */
+#box:active {
+  transform: scale(0.92);
+}
+
+/* Buttons */
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🖱️ Click Game</h1>
+
+<a href="index.html"><button>⬅ Zurück</button></a>
+
+<p id="player"></p>
+
+<div id="score">0</div>
+
+<div id="box">KLICK</div>
+
+<br>
+
+<button onclick="reset()">Reset</button>
+
+<script>
+let score = 0;
+
+const name = localStorage.getItem("player") || "Gast";
+document.getElementById("player").innerText = "Spieler: " + name;
+
+const box = document.getElementById("box");
+const scoreEl = document.getElementById("score");
+
+/* Klick (PC + Handy) */
+box.addEventListener("click", addScore);
+box.addEventListener("touchstart", addScore);
+
+function addScore(){
+  score++;
+  scoreEl.innerText = score;
+
+  localStorage.setItem("click_"+name, score);
+}
+
+/* Reset */
+function reset(){
+  score = 0;
+  scoreEl.innerText = score;
+  localStorage.setItem("click_"+name, 0);
+}
+</script>
+
+</body>
+</html>

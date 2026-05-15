@@ -1,0 +1,7 @@
+Info
+
+netlify Domain: https://game-hub-cop.netlify.app/
+
+local Domain: http://localhost:8000
+
+made by Lukas
